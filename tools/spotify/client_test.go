@@ -644,8 +644,8 @@ func TestClientPlayPreferredMissingFallsBack(t *testing.T) {
 // fuller fakePreference lives in tools_test.go.
 type stubPref struct{ name string }
 
-func (p *stubPref) Preferred(_ context.Context) (string, error)      { return p.name, nil }
-func (p *stubPref) SetPreferred(_ context.Context, n string) error   { p.name = n; return nil }
+func (p *stubPref) Preferred(_ context.Context) (string, error)    { return p.name, nil }
+func (p *stubPref) SetPreferred(_ context.Context, n string) error { p.name = n; return nil }
 
 // TestClientPlayTransfersWhenInactive verifies that when the only
 // device is non-active, Play transfers playback to it before issuing
