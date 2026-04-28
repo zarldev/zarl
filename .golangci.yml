@@ -1,0 +1,40 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+  settings:
+    errcheck:
+      # Calls whose error return is routinely ignored in this codebase
+      # (deferred Close, write-to-buffer, audio framing, JSON encode in
+      # tests). Real failure paths still pass through fmt.Errorf.
+      exclude-functions:
+        - (io.Closer).Close
+        - (*database/sql.DB).Close
+        - (*database/sql.Rows).Close
+        - (*os.File).Close
+        - (net.Conn).Close
+        - (*net/http.Response).Body.Close
+        - (*github.com/coder/websocket.Conn).Close
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - io.WriteString
+        - io.ReadFull
+        - encoding/binary.Read
+        - (*encoding/json.Decoder).Decode
+        - (*encoding/json.Encoder).Encode
+        - image/jpeg.Encode
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - errcheck
